@@ -408,9 +408,9 @@ function Tile<T>({ label, m, format, sub, suffix }: { label: string; m: Metric<T
   const text = v === null ? "—" : format ? format(v) : typeof v === "number" ? n(v) : String(v);
   return (
     <div className="group relative flex min-h-[118px] flex-col rounded-[18px] border-[3px] border-ink bg-white/[.06] p-3.5" data-testid="metric-tile">
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-bold uppercase tracking-wide text-white/70">{label}</span>
-        <StatusPill status={m.status} />
+      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+        <span className="min-w-0 text-xs font-bold uppercase tracking-wide text-white/70">{label}</span>
+        <StatusPill status={m.status} className="shrink-0" />
       </div>
       <span className={`mt-auto font-grotesk font-extrabold leading-none ${v === null ? "text-2xl text-white/40" : "text-[clamp(1.5rem,2.6vw,2.2rem)]"}`}>
         {text}
@@ -448,10 +448,10 @@ function useSort<K extends string>(initial: K) {
   return { key, dir, toggle };
 }
 
-function SortTh<K extends string>({ k, sort, children, right }: { k: K; sort: { key: K; dir: SortDir; toggle: (k: K) => void }; children: ReactNode; right?: boolean }) {
+function SortTh<K extends string>({ k, sort, children, right, className }: { k: K; sort: { key: K; dir: SortDir; toggle: (k: K) => void }; children: ReactNode; right?: boolean; className?: string }) {
   const on = sort.key === k;
   return (
-    <th scope="col" aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : "none"} className={`py-2 ${right ? "text-right" : "text-left"}`}>
+    <th scope="col" aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : "none"} className={`py-2 ${right ? "text-right" : "text-left"} ${className ?? ""}`}>
       <button type="button" onClick={() => sort.toggle(k)} className={`font-grotesk text-xs font-extrabold uppercase ${on ? "text-acid" : "text-white/70 hover:text-white"}`}>
         {children} {on ? (sort.dir === "asc" ? "↑" : "↓") : ""}
       </button>
@@ -500,13 +500,13 @@ function CreatorTable({ archive, stats, hide }: { archive: NonNullable<ReturnTyp
         </div>
       </div>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[520px] text-sm">
+        <table className="w-full text-sm sm:min-w-[520px]">
           <thead className="border-b border-white/15">
             <tr>
               <SortTh k="name" sort={sort}>Creator</SortTh>
               <SortTh k="likes" sort={sort} right>Likes</SortTh>
-              <SortTh k="comments" sort={sort} right>Comments</SortTh>
-              <SortTh k="saved" sort={sort} right>Saved</SortTh>
+              <SortTh k="comments" sort={sort} right className="hidden sm:table-cell">Comments</SortTh>
+              <SortTh k="saved" sort={sort} right className="hidden sm:table-cell">Saved</SortTh>
               <SortTh k="views" sort={sort} right>Watched</SortTh>
             </tr>
           </thead>
@@ -516,13 +516,13 @@ function CreatorTable({ archive, stats, hide }: { archive: NonNullable<ReturnTyp
                 <td className="py-2 font-semibold">
                   <span className="flex items-center gap-2">
                     <LazyAvatar who={creatorRef(r.name)} hidden={hide || hidePhotos} />
-                    {hide ? `Hidden #${i + 1}` : `@${r.name}`}
+                    <span className="min-w-0 max-w-[34vw] truncate sm:max-w-none">{hide ? `Hidden #${i + 1}` : `@${r.name}`}</span>
                   </span>
                 </td>
-                <td className="py-2 text-right tabular-nums">{n(r.likes)}</td>
-                <td className="py-2 text-right tabular-nums">{n(r.comments)}</td>
-                <td className="py-2 text-right tabular-nums">{n(r.saved)}</td>
-                <td className="py-2 text-right tabular-nums">{n(r.views)}</td>
+                <td className="py-2 pl-2 text-right tabular-nums">{n(r.likes)}</td>
+                <td className="py-2 pl-2 text-right tabular-nums hidden sm:table-cell">{n(r.comments)}</td>
+                <td className="py-2 pl-2 text-right tabular-nums hidden sm:table-cell">{n(r.saved)}</td>
+                <td className="py-2 pl-2 text-right tabular-nums">{n(r.views)}</td>
               </tr>
             ))}
           </tbody>
@@ -567,13 +567,13 @@ function FriendsTable({ archive, owner, range, hide, onWrap }: { archive: NonNul
         </div>
       </div>
       <div className="mt-3 max-h-[480px] overflow-auto">
-        <table className="w-full min-w-[520px] text-sm">
+        <table className="w-full text-sm sm:min-w-[520px]">
           <thead className="sticky top-0 border-b border-white/15 bg-ink">
             <tr>
               <SortTh k="name" sort={sort}>Friend</SortTh>
               <SortTh k="total" sort={sort} right>Messages</SortTh>
-              <SortTh k="mine" sort={sort} right>From you</SortTh>
-              <SortTh k="theirs" sort={sort} right>From them</SortTh>
+              <SortTh k="mine" sort={sort} right className="hidden sm:table-cell">From you</SortTh>
+              <SortTh k="theirs" sort={sort} right className="hidden sm:table-cell">From them</SortTh>
               <th className="py-2" aria-label="Actions" />
             </tr>
           </thead>
@@ -583,13 +583,13 @@ function FriendsTable({ archive, owner, range, hide, onWrap }: { archive: NonNul
                 <td className="py-2 font-semibold">
                   <span className="flex items-center gap-2">
                     <LazyAvatar who={personRef(r.name)} hidden={hide || hidePhotos} />
-                    {hide ? `Friend #${i + 1}` : r.name}
+                    <span className="min-w-0 max-w-[38vw] truncate sm:max-w-none">{hide ? `Friend #${i + 1}` : r.name}</span>
                   </span>
                 </td>
-                <td className="py-2 text-right tabular-nums">{n(r.total)}</td>
-                <td className="py-2 text-right tabular-nums">{n(r.mine)}</td>
-                <td className="py-2 text-right tabular-nums">{n(r.theirs)}</td>
-                <td className="py-2 text-right">
+                <td className="py-2 pl-2 text-right tabular-nums">{n(r.total)}</td>
+                <td className="py-2 pl-2 text-right tabular-nums hidden sm:table-cell">{n(r.mine)}</td>
+                <td className="py-2 pl-2 text-right tabular-nums hidden sm:table-cell">{n(r.theirs)}</td>
+                <td className="py-2 pl-2 text-right">
                   <button type="button" onClick={() => onWrap(r.id)} className="rounded-full border-2 border-pink px-2.5 py-0.5 text-xs font-bold text-pink hover:bg-pink hover:text-ink">
                     Wrap it
                   </button>

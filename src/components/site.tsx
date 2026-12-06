@@ -139,11 +139,11 @@ export function AppBar({ title, right }: { title?: string; right?: ReactNode }) 
   const app = useApp();
   return (
     <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-ink/90 text-white backdrop-blur">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 md:px-8">
-        <Wordmark />
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 md:px-8">
+        <Wordmark className="gap-2 max-sm:[&>span.grotesk]:text-xl max-sm:[&>svg]:h-7 max-sm:[&>svg]:w-7" />
         {title && <span className="hidden font-grotesk text-lg font-extrabold uppercase text-white/60 md:inline">/ {title}</span>}
         {app.archive?.source === "demo" && <DemoBadge />}
-        <nav className="ml-auto flex flex-wrap items-center gap-1 text-sm" aria-label="App">
+        <nav className="no-scrollbar -mx-4 flex w-[calc(100%+2rem)] items-center gap-1 overflow-x-auto px-3 text-sm sm:mx-0 sm:ml-auto sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0" aria-label="App">
           {[
             ["/wrapped", "Wrapped"],
             ["/dashboard", "Stats"],
@@ -152,7 +152,7 @@ export function AppBar({ title, right }: { title?: string; right?: ReactNode }) 
             ["/roast", "Roast"],
             ["/share", "Share"],
           ].map(([href, label]) => (
-            <Link key={href} href={href} className="rounded-lg px-2.5 py-1.5 font-grotesk font-bold uppercase hover:bg-white/10">
+            <Link key={href} href={href} className="shrink-0 rounded-lg px-2.5 py-1.5 font-grotesk font-bold uppercase hover:bg-white/10">
               {label}
             </Link>
           ))}

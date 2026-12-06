@@ -83,8 +83,8 @@ export function MemePersonality() {
               exit={{ opacity: 0, scale: 0.96 }}
               className="relative mx-auto flex min-h-[calc(100dvh-72px)] max-w-5xl flex-col items-center justify-center px-6 py-16 text-center text-white"
             >
-              <Checker className="pointer-events-none absolute -left-24 top-10 h-64 w-64 -rotate-12 opacity-80" a={C.pink} b={C.ink} cols={6} rows={6} />
-              <Sparkle className="pointer-events-none absolute right-10 top-24 w-16" fill={C.acid} />
+              <Checker className="pointer-events-none absolute -left-32 -top-6 h-40 w-40 -rotate-12 opacity-60 sm:-left-24 sm:top-10 sm:h-64 sm:w-64 sm:opacity-80" a={C.pink} b={C.ink} cols={6} rows={6} />
+              <Sparkle className="pointer-events-none absolute right-4 top-6 w-10 sm:right-10 sm:top-24 sm:w-16" fill={C.acid} />
               <p className="label-caps text-acid">Scrollback personality lab</p>
               <h1 className="poster mt-4 text-[clamp(3.4rem,11vw,9rem)]">What meme are you?</h1>
               <p className="mt-4 max-w-lg text-lg text-white/80">13 behaviour scores, one verdict. It&apos;s all based on your export, and every pick comes with its evidence.</p>
